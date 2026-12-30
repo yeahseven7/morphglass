@@ -4,6 +4,11 @@
 */
 #include "morphglass.h"
 
+#include "core/output.h"
+#include "core/renderbackend.h"
+#include "core/renderviewport.h"
+#include "effect/effecthandler.h"
+
 #include <KGlobalAccel>
 #include <QKeySequence>
 
@@ -29,7 +34,7 @@ void MorphGlassEffect::toggle()
         m_scene->setAutomaticRepaint(false);
         m_scene->setAutomaticFrame(false);
         m_scene->loadFromModule(QStringLiteral("org.kde.kwin.morphglass"),
-                                QStringLiteral("Main"));
+                                QStringLiteral("Main"), {});
         if (!m_scene->rootItem()) {
             m_scene.reset();
             m_visible = false;
