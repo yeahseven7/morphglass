@@ -5,6 +5,7 @@
 #pragma once
 
 #include "effect/effect.h"
+#include "effect/effectwindow.h"
 
 #include <QList>
 #include <QPointer>
@@ -12,7 +13,6 @@
 
 namespace KWin
 {
-class EffectWindow;
 class OffscreenQuickScene;
 
 class MorphGlassEffect final : public Effect
