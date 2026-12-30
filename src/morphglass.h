@@ -7,6 +7,7 @@
 #include "effect/effect.h"
 #include "effect/effectwindow.h"
 
+#include <QAction>
 #include <QList>
 #include <QPointer>
 #include <memory>
