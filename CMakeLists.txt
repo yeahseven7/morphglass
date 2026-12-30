@@ -10,7 +10,7 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(ECM 6.0 REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
-include(ECMAddQmlModule)
+include(ECMQmlModule)
 
 # KDEInstallDirs must precede Qt's package discovery because Qt includes
 # GNUInstallDirs and otherwise causes conflicting KDE install-dir defaults.
