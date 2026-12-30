@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "yeahseven7"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "An experimental spatial window interaction layer for KDE Plasma",
+        "EnabledByDefault": false,
+        "Id": "morphglass",
+        "License": "GPL-3.0-or-later",
+        "Name": "MorphGlass"
+    },
+    "X-KDE-Ordering": 80,
+    "X-Plasma-API": "declarativescript"
+}
