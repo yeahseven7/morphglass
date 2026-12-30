@@ -2,15 +2,43 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 cmake_minimum_required(VERSION 3.20)
-project(morphglass)
+project(morphglass VERSION 0.1.0 LANGUAGES CXX)
 
-set(KF6_MIN_VERSION "6.0.0")
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
 
-find_package(ECM ${KF6_MIN_VERSION} REQUIRED NO_MODULE)
+find_package(ECM 6.0 REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 
-find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
-    Package
+find_package(KWin 6.8 CONFIG REQUIRED)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick)
+find_package(KF6GlobalAccel 6.0 REQUIRED)
+
+include(KDEInstallDirs)
+include(KDECMakeSettings)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+include(ECMQmlModule)
+
+kcoreaddons_add_plugin(morphglass
+    SOURCES
+        src/main.cpp
+        src/morphglass.cpp
+    INSTALL_NAMESPACE "kwin/effects/plugins"
 )
 
-kpackage_install_package(package morphglass effects kwin)
+target_link_libraries(morphglass PRIVATE
+    KWin::kwin
+    KF6::GlobalAccel
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
+)
+
+ecm_add_qml_module(morphglass
+    URI org.kde.kwin.morphglass
+    QML_FILES qml/Main.qml
+    GENERATE_PLUGIN_SOURCE
+    OUTPUT_TARGETS morphglass_qml
+)
