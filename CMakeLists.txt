@@ -7,6 +7,9 @@ project(morphglass VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
+# The QML module's generated resource objects are linked into the shared
+# KWin effect plugin, so every participating target must be position-independent.
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 find_package(ECM 6.0 REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
