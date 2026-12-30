@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Authors": [{"Name": "yeahseven7"}],
+        "Category": "Window Management",
+        "Description": "A transient spatial desktop overlay prototype",
+        "EnabledByDefault": false,
+        "License": "GPL-3.0-or-later",
+        "Name": "MorphGlass"
+    }
+}
