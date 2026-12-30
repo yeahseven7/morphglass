@@ -13,6 +13,8 @@
 #include <QAction>
 #include <QKeyEvent>
 #include <QKeySequence>
+#include <QQuickItem>
+#include <QVariantList>
 #include <QVariantMap>
 
 #include <algorithm>
