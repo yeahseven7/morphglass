@@ -55,6 +55,7 @@ void MorphGlassEffect::toggle()
         return;
     }
 
+    m_scene->show();
     refreshWindows();
     if (!effects->grabKeyboard(this)) {
         m_scene.reset();
