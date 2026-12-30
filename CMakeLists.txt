@@ -14,6 +14,7 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 find_package(KWin 6.8 CONFIG REQUIRED)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick)
 find_package(KF6GlobalAccel 6.0 REQUIRED)
+find_package(KF6CoreAddons 6.0 REQUIRED)
 
 include(KDEInstallDirs)
 include(KDECMakeSettings)
@@ -29,6 +30,7 @@ kcoreaddons_add_plugin(morphglass
 
 target_link_libraries(morphglass PRIVATE
     KWin::kwin
+    KF6::CoreAddons
     KF6::GlobalAccel
     Qt6::Core
     Qt6::Gui
