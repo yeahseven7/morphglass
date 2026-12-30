@@ -17,11 +17,14 @@ The goal is to make window and workspace management feel fluid and spatial witho
 
 MorphGlass is being developed as a native KWin effect with a QML-rendered interface and optional Plasma integration. It does not replace KWin or the desktop scene. Prefer supported KWin/Plasma extension points and isolate version-sensitive compositor integration.
 
-## Current prototype
+## Current development
 
-The `feature/native-overlay-effect` branch contains the first native C++ KWin effect prototype. It creates a small transient QML overlay using KWin's offscreen quick scene and binds **Meta+Ctrl+M** to toggle it. It does not yet inspect, preview, move, or group windows.
+- `feature/native-overlay-effect` is the known-good native effect baseline, verified on Fedora KDE Plasma 6.8.4 / KWin 6.8.4 Wayland. The effect loads and its Meta+Ctrl+M overlay opens and closes.
+- `feature/window-overview` builds on that baseline with a first functional window overview: it enumerates eligible windows on the current desktop, shows their titles and application identities, and supports keyboard selection and activation.
 
-See [Native effect prototype build and validation](docs/NATIVE_EFFECT.md).
+The overview is intentionally a metadata-based first pass. It does not yet render live window thumbnails, and mouse-card activation is not implemented. Build and test the branch against the exact KWin development headers installed on the target machine.
+
+See [Native effect and window overview](docs/NATIVE_EFFECT.md).
 
 ## Development principles
 
@@ -34,10 +37,9 @@ See [Native effect prototype build and validation](docs/NATIVE_EFFECT.md).
 
 ## Roadmap
 
-1. Verify native effect installation and overlay rendering on KWin 6.8.4.
-2. Implement a real window overview with large previews and reliable focus handling.
-3. Add spatial navigation between window groups without requiring virtual desktops.
-4. Prototype contextual panels and hover-triggered collections.
-5. Add configuration, accessibility support, performance tests, and packaging.
+1. Complete the real window overview with live previews and reliable mouse/keyboard focus handling.
+2. Add spatial navigation between window groups without requiring virtual desktops.
+3. Prototype contextual panels and hover-triggered collections.
+4. Add configuration, accessibility support, performance tests, and packaging.
 
 No feature is complete until it has a reproducible test procedure on the target desktop.
