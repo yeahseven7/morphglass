@@ -5,8 +5,6 @@
 #include "morphglass.h"
 
 #include "core/output.h"
-#include "core/renderbackend.h"
-#include "core/renderviewport.h"
 #include "effect/effecthandler.h"
 
 #include <KGlobalAccel>
@@ -49,10 +47,10 @@ void MorphGlassEffect::toggle()
 void MorphGlassEffect::prePaintScreen(ScreenPrePaintData &data)
 {
     effects->prePaintScreen(data);
-    if (!m_visible || !m_scene || !data.frame || !data.view) {
+    if (!m_visible || !m_scene || !data.frame || !data.screen) {
         return;
     }
-    const QRect viewport = data.view->viewport();
+    const QRect viewport = data.screen->geometry();
     const int panelWidth = std::max(1, std::min(520, viewport.width() - 48));
     m_scene->setGeometry(QRect(viewport.x() + (viewport.width() - panelWidth) / 2,
                                viewport.y() + 32, panelWidth, 176));
