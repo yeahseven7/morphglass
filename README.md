@@ -13,24 +13,31 @@ The goal is to make window and workspace management feel fluid and spatial witho
 - Investigate useful interactions between windows, files, and desktop surfaces.
 - Use restrained translucent materials where they improve hierarchy; visual effects must not compromise readability.
 
-## Likely architecture
+## Architecture
 
-The project will be evaluated as a KWin effect plus optional Plasma integration, rather than a replacement window manager. The exact split between KWin scripting, a native KWin effect, and Plasma components will be decided after inspecting the target Plasma/KWin APIs and building a minimal prototype.
+MorphGlass is being developed as a native KWin effect with a QML-rendered interface and optional Plasma integration. It does not replace KWin or the desktop scene. Prefer supported KWin/Plasma extension points and isolate version-sensitive compositor integration.
+
+## Current prototype
+
+The `feature/native-overlay-effect` branch contains the first native C++ KWin effect prototype. It creates a small transient QML overlay using KWin's offscreen quick scene and binds **Meta+Ctrl+M** to toggle it. It does not yet inspect, preview, move, or group windows.
+
+See [Native effect prototype build and validation](docs/NATIVE_EFFECT.md).
 
 ## Development principles
 
-- Target Fedora KDE Plasma and Wayland first, while avoiding unnecessary platform-specific assumptions.
-- Prefer supported KWin and Plasma extension points over private implementation hooks.
-- Keep animations interruptible, low-latency, and respectful of reduced-motion/accessibility settings.
-- Measure input responsiveness and compositor overhead; avoid expensive blur or per-frame work when it is not needed.
-- Keep this project independent from the KDE Scaling research.
+- Target Fedora KDE Plasma and Wayland first.
+- Keep animations interruptible and responsive.
+- Preserve full-size windows as the default; no forced tiling.
+- Measure input responsiveness and compositor overhead.
+- Avoid expensive blur or per-frame work unless it provides measurable value.
+- Keep this project independent from KDE Scaling.
 
-## Initial milestones
+## Roadmap
 
-1. **API and feasibility audit** — inspect the installed KWin/Plasma version, extension APIs, relevant upstream examples, and MorphGlass interaction references.
-2. **Interaction prototype** — implement one reliable overview/preview interaction with keyboard and pointer control.
-3. **Spatial navigation** — add workspace/window-group navigation with interruptible transitions.
-4. **Contextual surfaces** — prototype transient panels and hover-triggered collections.
-5. **Polish and validation** — accessibility, performance, configuration, packaging, and Fedora testing.
+1. Verify native effect installation and overlay rendering on KWin 6.8.4.
+2. Implement a real window overview with large previews and reliable focus handling.
+3. Add spatial navigation between window groups without requiring virtual desktops.
+4. Prototype contextual panels and hover-triggered collections.
+5. Add configuration, accessibility support, performance tests, and packaging.
 
-No feature is considered complete until it has a reproducible test procedure on the target desktop.
+No feature is complete until it has a reproducible test procedure on the target desktop.
